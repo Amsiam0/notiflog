@@ -1,0 +1,32 @@
+name: notiflog
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  device_apps: ^2.2.0
+  flutter:
+    sdk: flutter
+  flutter_background_service: ^5.1.0
+  flutter_local_notifications: ^19.5.0
+  get: ^4.7.3
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
+  shared_preferences: ^2.5.3
+  notification_listener:
+    path: packages/notification_listener
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  isar_generator: ^3.1.0+1
+  build_runner: ^2.4.13
+
+flutter:
+  uses-material-design: true
