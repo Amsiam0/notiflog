@@ -102,6 +102,21 @@ class NotificationService extends GetxService {
       ..icon = icon
       ..notificationImage = image;
 
+    final existing = await isar.notificationEntitys.where().findAll();
+
+    if (existing.any(
+      (n) =>
+          n.timestamp == notification.timestamp &&
+          n.packageName == notification.packageName &&
+          n.title == notification.title &&
+          n.content == notification.content,
+    )) {
+      if (kDebugMode) {
+        print("Duplicate notification detected, skipping save.");
+      }
+      return;
+    }
+
     await isar.writeTxn(() async {
       await isar.notificationEntitys.put(notification);
     });
