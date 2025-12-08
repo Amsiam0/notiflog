@@ -1,10 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:get/get.dart';
 import '../models/notification_entity.dart';
 import '../models/selected_app.dart';
 
@@ -16,11 +15,6 @@ class NotificationService extends GetxService {
 
   late Isar isar;
   final RxList<NotificationEntity> notifications = <NotificationEntity>[].obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   Future<NotificationService> init() async {
     await _initDb();
@@ -58,7 +52,9 @@ class NotificationService extends GetxService {
         }
       },
       onError: (dynamic error) {
-        print("Error receiving notification: $error");
+        if (kDebugMode) {
+          print("Error receiving notification: $error");
+        }
       },
     );
   }
@@ -120,7 +116,9 @@ class NotificationService extends GetxService {
       );
       return result;
     } on PlatformException catch (e) {
-      print("Failed to request permission: '${e.message}'.");
+      if (kDebugMode) {
+        print("Failed to request permission: '${e.message}'.");
+      }
       return false;
     }
   }

@@ -1,10 +1,8 @@
 import 'dart:async';
 import 'dart:ui';
-import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 import 'notification_service.dart';
 
 Future<void> initializeService() async {
@@ -69,9 +67,10 @@ void onStart(ServiceInstance service) async {
     });
   }
 
-  // Initialize GetX Service for Notifications in this isolate
-  // We need to re-initialize Isar here because it's a separate isolate
-  await Get.putAsync(() => NotificationService().init());
+  // Initialize NotificationService directly in this isolate
+  // We don't use Get.put here to avoid potential issues with GetX in background isolate
+  final notifService = NotificationService();
+  await notifService.init();
   // Wait for init
   // Note: NotificationService.onInit() is called automatically by Get.put
   // But our init() is async. We might need to wait.

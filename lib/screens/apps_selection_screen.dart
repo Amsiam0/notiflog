@@ -1,7 +1,6 @@
 import 'package:device_apps/device_apps.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:device_apps/device_apps.dart';
 import '../controllers/apps_controller.dart';
 
 class AppsSelectionScreen extends StatelessWidget {

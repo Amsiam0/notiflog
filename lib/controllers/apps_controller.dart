@@ -1,4 +1,5 @@
 import 'package:device_apps/device_apps.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:isar/isar.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,9 @@ class AppsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    print("AppsController onInit");
+    if (kDebugMode) {
+      print("AppsController onInit");
+    }
 
     // Optimize: Update derived lists when source data changes
     everAll([filteredApps, whitelistedPackages], (_) => _updateDerivedLists());
@@ -85,7 +88,9 @@ class AppsController extends GetxController {
           .toList();
 
       if (appsToRemove.isNotEmpty) {
-        print("Removing uninstalled apps from whitelist: $appsToRemove");
+        if (kDebugMode) {
+          print("Removing uninstalled apps from whitelist: $appsToRemove");
+        }
         whitelistedPackages.removeWhere((pkg) => appsToRemove.contains(pkg));
         await notifService.isar.writeTxn(() async {
           await notifService.isar.selectedApps
@@ -107,7 +112,9 @@ class AppsController extends GetxController {
       installedApps.assignAll(apps);
       filteredApps.assignAll(apps);
     } catch (e) {
-      print("Error loading apps: $e");
+      if (kDebugMode) {
+        print("Error loading apps: $e");
+      }
     } finally {
       isLoading.value = false;
     }

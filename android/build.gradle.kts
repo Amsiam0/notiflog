@@ -21,11 +21,13 @@ subprojects {
         if (project.name == "isar_flutter_libs") {
             project.extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
                 namespace = "dev.isar.isar_flutter_libs"
+                compileSdk = 34
             }
         }
         if (project.name == "device_apps") {
             project.extensions.configure<com.android.build.gradle.LibraryExtension>("android") {
                 namespace = "fr.g123k.deviceapps"
+                compileSdk = 34
             }
         }
     }
